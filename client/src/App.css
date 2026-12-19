@@ -1,0 +1,44 @@
+
+/* Global Website Styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #142D4E;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+}
+
+/* Common Theme Colors */
+
+:root {
+  --primary-color: #142D4E;
+  --secondary-color: #C6A04A;
+  --white-color: #ffffff;
+  --text-color: #333333;
+}
+
+/* Common Links */
+
+a {
+  text-decoration: none;
+}
+
+/* Responsive Images */
+
+img {
+  max-width: 100%;
+}

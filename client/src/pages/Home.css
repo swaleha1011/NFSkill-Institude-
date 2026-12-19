@@ -1,0 +1,321 @@
+/* ===== Brand Colors from Logo ===== */
+:root {
+  --logo-navy: #1b2e52;        /* Main dark blue from F & SKILLS */
+  --logo-orange: #f58a22;      /* Brand orange from N & "i" icon */
+  --logo-orange-hover: #dd7413;
+  --navy-dark: #121f38;
+  --navy-light-bg: #f5f8fc;    /* Soft tinted light background */
+  --text-dark: #1b2e52;
+  --text-muted: #53627c;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 32px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(245, 138, 34, 0.12); /* Logo Orange tint */
+  color: var(--logo-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(245, 138, 34, 0.2);
+}
+
+.hero-content h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--logo-navy);
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+
+.hero-content h1 span {
+  color: var(--logo-orange); /* Highlighted "Lead Tomorrow." in Logo Orange */
+}
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0 0 32px;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.primary-btn {
+  background: var(--logo-orange);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(245, 138, 34, 0.25);
+}
+
+.primary-btn:hover {
+  background: var(--logo-orange-hover);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: var(--white);
+  color: var(--logo-navy);
+  border: 1.5px solid var(--border);
+}
+
+.secondary-btn:hover {
+  border-color: var(--logo-navy);
+  background-color: rgba(27, 46, 82, 0.03);
+  transform: translateY(-2px);
+}
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--logo-navy);
+}
+
+.hero-features span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-features span::before {
+  content: "✓";
+  color: var(--logo-orange);
+  font-weight: 900;
+}
+
+/* Hero Image & Floating Label */
+.hero-image {
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  box-shadow: 0 20px 45px rgba(27, 46, 82, 0.15);
+}
+
+.image-label {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: rgba(27, 46, 82, 0.95); /* Logo Navy overlay */
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border-left: 4px solid var(--logo-orange);
+}
+
+.image-label span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.5px;
+}
+
+.image-label strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ===== About Section ===== */
+.about-section {
+  background: var(--navy-light-bg);
+  padding: 88px 32px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.about-heading {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.about-heading > span {
+  display: inline-block;
+  color: var(--logo-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.about-heading h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  color: var(--logo-navy);
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.about-heading h2 span {
+  color: var(--logo-orange);
+}
+
+.about-heading p {
+  font-size: 17px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* About Split Content */
+.about-content {
+  max-width: 1280px;
+  margin: 0 auto 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-description h3 {
+  font-size: 26px;
+  color: var(--logo-navy);
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.about-description p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 16px 36px rgba(27, 46, 82, 0.12);
+}
+
+/* Feature Cards Grid */
+.about-features {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--white);
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--logo-orange);
+  box-shadow: 0 14px 30px rgba(27, 46, 82, 0.08);
+}
+
+.feature-card span {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  background: rgba(245, 138, 34, 0.1);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  font-size: 19px;
+  color: var(--logo-navy);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .hero,
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-image img {
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero,
+  .about-section {
+    padding: 56px 20px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image img,
+  .about-image img {
+    height: 280px;
+  }
+}

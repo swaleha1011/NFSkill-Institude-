@@ -1,0 +1,107 @@
+
+/* MAIN NAVBAR */
+.navbar {
+  min-height: 85px;
+  width: 100%;
+  background-color: #142D4E;
+  padding: 0 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo img {
+  width: 150px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+/* NAVIGATION LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #C6A04A;
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background-color: #FFFFFF;
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  color: #142D4E;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #F5F5F5;
+  color: #C6A04A;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  display: inline-block;
+  background-color: #C6A04A;
+  color: #142D4E;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* RESPONSIVE NAVBAR */
+@media (max-width: 1000px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 4%;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
