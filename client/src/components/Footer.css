@@ -159,7 +159,7 @@
   place-items: center;
   font-size: 16px;
   box-shadow: 0 6px 16px rgba(245, 138, 34, 0.35);
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.5s ease, background 0.5s ease;
 }
 
 .scroll-top:hover {

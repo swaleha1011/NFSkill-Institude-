@@ -1,0 +1,83 @@
+.why-section {
+  padding: 70px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  background-color: #f8f9fb;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.why-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.why-subtitle {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f58a22;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.why-header h2 {
+  font-size: 2.2rem;
+  color: #1b2e52;
+  margin: 0 0 12px;
+}
+
+.why-header p {
+  font-size: 1rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.why-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid #f58a22;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 12px rgba(22, 36, 66, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(22, 36, 66, 0.14);
+}
+
+.why-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: #1b2e52;
+  color: #f58a22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.why-card h3 {
+  font-size: 1.15rem;
+  color: #162442;
+  margin: 0 0 10px;
+}
+
+.why-card p {
+  font-size: 0.94rem;
+  color: #4b5563;
+  line-height: 1.55;
+  margin: 0;
+}

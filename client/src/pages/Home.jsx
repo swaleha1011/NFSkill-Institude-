@@ -39,7 +39,7 @@ function Home() {
 
         <div className="hero-image">
           <img
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            src="/images/home-int.avif"
             alt="Students learning together"
           />
 
@@ -82,7 +82,7 @@ function Home() {
 
           <div className="about-image">
             <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902"
+              src="/images/home2.avif"
               alt="Students working and learning together"
             />
           </div>

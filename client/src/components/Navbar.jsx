@@ -10,7 +10,7 @@ function Navbar() {
       <div className="logo">
         <NavLink to="/">
           <img
-            src="/image/LOGO1-150x150.webq.jpg"
+            src="/images/LOGO1-150x150.webq.jpg"
             alt="NF Skills Logo"
           />
         </NavLink>
