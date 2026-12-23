@@ -1,5 +1,5 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   FaFacebookF,
   FaYoutube,
@@ -39,18 +39,16 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
-
       <div className="footer-inner">
-
         {/* Column 1: Quick Links */}
         <div className="footer-col">
           <h3>Quick Links</h3>
 
           <ul className="footer-links">
-            <li><a href="/about">About us</a></li>
-            <li><a href="/contact">Contact us</a></li>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
-            <li><a href="/faqs">FAQ's</a></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
+            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link to="/faqs">FAQs</Link></li>
           </ul>
         </div>
 
@@ -66,22 +64,17 @@ export default function Footer() {
 
             <li>
               <FaPhoneAlt className="contact-icon" />
-              <a href="tel:+919594073820">
-                +91 9594073820
-              </a>
+              <a href="tel:+919594073820">+91 9594073820</a>
             </li>
 
             <li>
               <FaEnvelope className="contact-icon" />
-              <a href="mailto:info@nfskills.com">
-                info@nfskills.com
-              </a>
+              <a href="mailto:info@nfskills.com">info@nfskills.com</a>
             </li>
           </ul>
 
           {/* Social Media */}
           <div className="social-row" aria-label="Social links">
-
             <a
               className="social-btn fb"
               href="https://www.facebook.com/"
@@ -131,20 +124,17 @@ export default function Footer() {
             >
               <FaInstagram />
             </a>
-
           </div>
         </div>
 
         {/* Column 3: Automatic Image Slider */}
         <div className="footer-col">
-
           <div
             id="footerCarousel"
             className="carousel slide footer-carousel-box"
             data-bs-ride="carousel"
             data-bs-interval="3500"
           >
-
             {/* Slider Indicators */}
             <div className="carousel-indicators">
               {slides.map((_, index) => (
@@ -154,9 +144,7 @@ export default function Footer() {
                   data-bs-target="#footerCarousel"
                   data-bs-slide-to={index}
                   className={index === 0 ? "active" : ""}
-                  aria-current={
-                    index === 0 ? "true" : undefined
-                  }
+                  aria-current={index === 0 ? "true" : undefined}
                   aria-label={`Slide ${index + 1}`}
                 />
               ))}
@@ -164,15 +152,11 @@ export default function Footer() {
 
             {/* Slider Images and Text */}
             <div className="carousel-inner">
-
               {slides.map((slide, index) => (
                 <div
                   key={index}
-                  className={`carousel-item ${
-                    index === 0 ? "active" : ""
-                  }`}
+                  className={`carousel-item ${index === 0 ? "active" : ""}`}
                 >
-
                   <img
                     src={slide.image}
                     className="d-block w-100 footer-slide-img"
@@ -182,10 +166,8 @@ export default function Footer() {
                   <div className="carousel-caption footer-slide-overlay">
                     <p>{slide.text}</p>
                   </div>
-
                 </div>
               ))}
-
             </div>
 
             {/* Previous Button */}
@@ -195,13 +177,8 @@ export default function Footer() {
               data-bs-target="#footerCarousel"
               data-bs-slide="prev"
             >
-              <span
-                className="carousel-control-prev-icon"
-                aria-hidden="true"
-              />
-              <span className="visually-hidden">
-                Previous
-              </span>
+              <span className="carousel-control-prev-icon" aria-hidden="true" />
+              <span className="visually-hidden">Previous</span>
             </button>
 
             {/* Next Button */}
@@ -211,26 +188,16 @@ export default function Footer() {
               data-bs-target="#footerCarousel"
               data-bs-slide="next"
             >
-              <span
-                className="carousel-control-next-icon"
-                aria-hidden="true"
-              />
-              <span className="visually-hidden">
-                Next
-              </span>
+              <span className="carousel-control-next-icon" aria-hidden="true" />
+              <span className="visually-hidden">Next</span>
             </button>
-
           </div>
         </div>
-
       </div>
 
       {/* Footer Bottom */}
       <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} NFskills.
-          All rights reserved.
-        </p>
+        <p>© {new Date().getFullYear()} NFskills. All rights reserved.</p>
       </div>
 
       {/* Scroll To Top */}
@@ -242,7 +209,6 @@ export default function Footer() {
       >
         <FaChevronUp />
       </button>
-
     </footer>
   );
 }

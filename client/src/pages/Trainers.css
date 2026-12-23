@@ -1,0 +1,426 @@
+.trainers-page {
+  width: 100%;
+  overflow: hidden;
+  color: #162442;
+  background: #FFFFFF;
+}
+
+.trainers-page * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   1. HERO SECTION
+================================ */
+
+.trainers-hero {
+  position: relative;
+  min-height: 430px;
+  background: linear-gradient(120deg, #162442, #1B2E52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 7%;
+  overflow: hidden;
+}
+
+.trainers-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+}
+
+/* Breadcrumb */
+.trainers-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 16px;
+}
+
+.trainers-breadcrumb a {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.trainers-breadcrumb a:hover {
+  color: #F58A22;
+}
+
+.trainers-breadcrumb .separator {
+  color: #F58A22;
+}
+
+.trainers-breadcrumb .current {
+  color: #F58A22;
+  font-weight: 600;
+}
+
+.trainers-tag {
+  display: inline-block;
+  color: #F58A22;
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.trainers-hero h1 {
+  color: #FFFFFF;
+  font-size: 48px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.trainers-hero h2 {
+  color: #F58A22;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.trainers-hero p {
+  color: #FFFFFF;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* ==============================
+   COMMON BUTTON
+================================ */
+
+.trainers-btn {
+  display: inline-block;
+  background: #F58A22;
+  color: #FFFFFF;
+  padding: 13px 28px;
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 14px rgba(245, 138, 34, 0.3);
+}
+
+.trainers-btn:hover {
+  background: #FFFFFF;
+  color: #162442;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   COMMON SECTION HEADING
+================================ */
+
+.trainers-section-heading {
+  max-width: 800px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.trainers-section-heading > span {
+  color: #F58A22;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.trainers-section-heading h2 {
+  color: #162442;
+  font-size: 34px;
+  margin: 12px 0 15px;
+}
+
+.trainers-section-heading p {
+  color: #5E687A;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   2. TRAINING APPROACH
+================================ */
+
+.training-approach {
+  padding: 75px 7%;
+  background: #FFFFFF;
+}
+
+/* ==============================
+   TRAINER PROFILES
+================================ */
+
+.trainer-profiles {
+  padding: 75px 7%;
+  background: #F5F7FB;
+}
+
+.trainer-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.trainer-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 5px 22px rgba(22, 36, 66, 0.08);
+  border-bottom: 4px solid #F58A22;
+  transition: 0.3s ease;
+}
+
+.trainer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(22, 36, 66, 0.15);
+}
+
+.trainer-avatar {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #162442, #1B2E52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #F58A22;
+}
+
+.trainer-avatar span {
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.trainer-info h3 {
+  color: #162442;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.trainer-info h4 {
+  color: #D97210;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.trainer-experience {
+  color: #6B7588;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.trainer-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.trainer-skills span {
+  background: #EEF2F8;
+  color: #162442;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trainer-note {
+  max-width: 850px;
+  margin: 30px auto 0;
+  text-align: center;
+  color: #6B7588;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   3. TRAINING FOCUS
+================================ */
+
+.training-focus {
+  padding: 75px 7%;
+  background: #FFFFFF;
+}
+
+.focus-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.focus-card {
+  padding: 35px 25px;
+  text-align: center;
+  background: #F5F7FB;
+  border-radius: 10px;
+  border: 1px solid #E3E8F0;
+  transition: 0.3s ease;
+}
+
+.focus-card:hover {
+  transform: translateY(-6px);
+  border-color: #F58A22;
+  box-shadow: 0 8px 20px rgba(22, 36, 66, 0.08);
+}
+
+.focus-icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+  color: #F58A22;
+}
+
+.focus-card h3 {
+  color: #162442;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.focus-card p {
+  color: #5E687A;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   4. TECHNOLOGIES SECTION
+================================ */
+
+.technologies-section {
+  padding: 75px 7%;
+  background: #F5F7FB;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.technology-list span {
+  background: #FFFFFF;
+  color: #162442;
+  border: 1px solid #DFE5EE;
+  border-left: 4px solid #F58A22;
+  padding: 13px 24px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.technology-list span:hover {
+  background: linear-gradient(120deg, #162442, #1B2E52);
+  color: #FFFFFF;
+  border-color: #F58A22;
+  transform: translateY(-3px);
+}
+
+/* ==============================
+   5. CALL TO ACTION
+================================ */
+
+.trainers-cta {
+  position: relative;
+  padding: 75px 7%;
+  background: linear-gradient(120deg, #162442, #1B2E52);
+  text-align: center;
+  overflow: hidden;
+}
+
+.trainers-cta h2 {
+  color: #FFFFFF;
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.trainers-cta p {
+  color: #FFFFFF;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto 28px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .trainer-cards,
+  .focus-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trainers-hero h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .trainers-hero {
+    min-height: 350px;
+    padding: 65px 6%;
+  }
+
+  .trainers-hero h1 {
+    font-size: 32px;
+  }
+
+  .trainers-hero h2 {
+    font-size: 20px;
+  }
+
+  .trainers-hero p {
+    font-size: 15px;
+  }
+
+  .trainers-section-heading h2 {
+    font-size: 27px;
+  }
+
+  .training-approach,
+  .trainer-profiles,
+  .training-focus,
+  .technologies-section,
+  .trainers-cta {
+    padding: 55px 6%;
+  }
+
+  .trainer-cards,
+  .focus-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-card {
+    padding: 28px 18px;
+  }
+
+  .trainers-cta h2 {
+    font-size: 27px;
+  }
+
+  .technology-list {
+    gap: 10px;
+  }
+
+  .technology-list span {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}

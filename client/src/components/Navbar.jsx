@@ -31,23 +31,8 @@ function Navbar() {
           <NavLink to="/courses">Courses</NavLink>
         </li>
 
-        {/* Trainers Dropdown */}
-        <li className="dropdown">
-          <NavLink to="/trainers">Trainers ▾</NavLink>
-
-          <ul className="dropdown-menu">
-            <li>
-              <NavLink to="/online-training">
-                Online Training
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink to="/classroom-training">
-                Classroom Training
-              </NavLink>
-            </li>
-          </ul>
+        <li>
+          <NavLink to="/trainers">Trainers</NavLink>
         </li>
 
         <li>

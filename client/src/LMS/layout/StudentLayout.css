@@ -1,0 +1,183 @@
+.student-layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Sidebar: stays at exact screen height, bluish gradient */
+.student-sidebar {
+  width: 250px;
+  height: 100%;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #142D4E, #1B2E52);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Logo */
+.student-logo {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.student-logo h2 {
+  color: #F58A22;
+  margin: 0;
+  font-size: 1.35rem;
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+.student-logo p {
+  color: #ffffffb0;
+  font-size: 12.5px;
+  margin: 4px 0 0;
+}
+
+/* Sidebar Menu */
+.student-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.student-menu-link,
+.student-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+}
+
+.student-menu-link:hover,
+.student-menu-link.active {
+  background: linear-gradient(135deg, #d49b27 0%, #f4c430 60%, #F58A22 100%);
+  color: #142D4E;
+  font-weight: 700;
+  transform: translateX(3px);
+}
+
+/* Logout */
+.student-logout {
+  margin-top: auto;
+  border-top: 1px solid #ffffff20;
+  border-radius: 0;
+  padding-top: 14px;
+}
+
+.student-logout:hover {
+  color: #f4c430;
+}
+
+/* Main Content: independent vertical scroll */
+.student-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Topbar */
+.student-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, #ffffff 0%, #f4f7fc 65%, #fff7e0 100%);
+  border-bottom: 1.5px solid #e6c26b;
+  padding: 12px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(20, 45, 78, 0.06);
+}
+
+.student-topbar h3 {
+  color: #142D4E;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Content */
+.student-content {
+  padding: 14px 20px 22px;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* Breadcrumb */
+.student-breadcrumb {
+  color: #5a6d91;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.student-breadcrumb span {
+  color: #d49b27;
+  font-weight: 600;
+}
+
+/* Logo Animation */
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow: 0 0 12px #F58A2260;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .student-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .student-sidebar {
+    width: auto;
+    height: auto;
+    position: static;
+    overflow-y: visible;
+  }
+
+  .student-main {
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .student-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .student-topbar {
+    padding: 12px 15px;
+  }
+
+  .student-content {
+    padding: 12px 14px 18px;
+  }
+}
