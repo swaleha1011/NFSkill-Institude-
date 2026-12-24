@@ -1,164 +1,262 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./VideoLectures.css";
+
+const PROGRESS_KEY = "nfskills_lecture_progress";
+
+// Get saved lecture progress
+const getSavedProgress = () => {
+  try {
+    const savedProgress = localStorage.getItem(PROGRESS_KEY);
+    return savedProgress ? JSON.parse(savedProgress) : null;
+  } catch {
+    return null;
+  }
+};
 
 const initialCourses = [
   {
     id: "fullstack",
+    courseId: "1",
     title: "Full Stack Development",
     category: "Web Development",
-    enrolled: true,
     lectures: [
       {
         id: "fs-1",
-        title: "HTML5 & Semantic Layout Foundations",
-        duration: "18:40",
-        youtubeId: "UB1O30fR-EE",
-        completed: true,
-      },
-      {
-        id: "fs-2",
-        title: "Modern CSS Grid, Flexbox & Responsive UI",
-        duration: "24:15",
-        youtubeId: "JJSoEo8JSnc",
+        title: "HTML & CSS Full Course",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=dX8396ZmSPk",
         completed: false,
       },
       {
-        id: "fs-3",
-        title: "React Components, State & API Integration",
-        duration: "31:05",
-        youtubeId: "SqcY0GlETPk",
+        id: "fs-2",
+        title: "Frontend Web Development Bootcamp",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=zJSY8tbf_ys",
         completed: false,
       },
     ],
   },
   {
     id: "aws",
+    courseId: "2",
     title: "AWS Cloud Computing",
     category: "Cloud Computing",
-    enrolled: true,
     lectures: [
       {
         id: "aws-1",
-        title: "Cloud Concepts & IAM Security Basics",
-        duration: "16:20",
-        youtubeId: "ulprqHHWlng",
-        completed: true,
+        title: "AWS Tutorial for Beginners",
+        duration: "22 Minutes",
+        youtubeUrl: "https://www.youtube.com/watch?v=Nzv-tzU-UAw",
+        completed: false,
       },
       {
         id: "aws-2",
-        title: "EC2 Instances, VPC & S3 Storage",
-        duration: "27:50",
-        youtubeId: "SOTamWNgDKc",
+        title: "AWS Certified Cloud Practitioner Full Course",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=3hLmDS179YE",
         completed: false,
       },
     ],
   },
   {
     id: "azure",
+    courseId: "3",
     title: "Microsoft Azure Cloud",
     category: "Cloud Computing",
-    enrolled: true,
     lectures: [
       {
         id: "az-1",
-        title: "Azure Portal, Resource Groups & Identity",
-        duration: "21:10",
-        youtubeId: "NPEsD6DJ9hA",
+        title: "Microsoft Azure Fundamentals Full Course",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=5abffC-K40c",
         completed: false,
       },
       {
         id: "az-2",
-        title: "Virtual Networks & App Service Deployments",
-        duration: "25:35",
-        youtubeId: "3e6L6v3v7yM",
+        title: "Azure Networking and Virtual Networks",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=DFdOi0QVso4",
         completed: false,
       },
     ],
   },
   {
     id: "cybersecurity",
+    courseId: "4",
     title: "Cybersecurity Fundamentals",
     category: "Security",
-    enrolled: false,
     lectures: [
       {
         id: "sec-1",
-        title: "Threat Landscape & Network Defense",
-        duration: "19:45",
-        youtubeId: "inWWhr5tnEA",
+        title: "Harvard Introduction to Cybersecurity",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=9HOpanT0GRs",
         completed: false,
       },
       {
         id: "sec-2",
-        title: "Access Controls, Hashing & Incident Response",
-        duration: "22:30",
-        youtubeId: "z5nc9MDbvkw",
+        title: "Hands-On Cybersecurity and Ethical Hacking",
+        duration: "Full Course",
+        youtubeUrl: "https://www.youtube.com/watch?v=ug8W0sFiVJo",
         completed: false,
       },
     ],
   },
 ];
 
-function VideoLectures() {
-  const [courses, setCourses] = useState(initialCourses);
-  const [selectedCourseId, setSelectedCourseId] = useState(initialCourses[0].id);
-  const [activeLectureId, setActiveLectureId] = useState(initialCourses[0].lectures[0].id);
+// Convert YouTube URL into embedded player URL
+const getYouTubeEmbedUrl = (videoUrl) => {
+  if (!videoUrl) return null;
 
-  const selectedCourse =
-    courses.find((course) => course.id === selectedCourseId) || courses[0];
+  try {
+    const url = new URL(videoUrl);
+    const host = url.hostname.replace(/^www\./, "");
+
+    let videoId = "";
+
+    if (host === "youtu.be") {
+      videoId = url.pathname.split("/")[1];
+    } else if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ) {
+      if (url.pathname === "/watch") {
+        videoId = url.searchParams.get("v");
+      } else if (
+        url.pathname.startsWith("/embed/") ||
+        url.pathname.startsWith("/shorts/") ||
+        url.pathname.startsWith("/live/")
+      ) {
+        videoId = url.pathname.split("/")[2];
+      }
+    }
+
+    if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      return null;
+    }
+
+    return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`;
+  } catch {
+    return null;
+  }
+};
+
+function VideoLectures() {
+  const [searchParams] = useSearchParams();
+
+  const requestedCourse = searchParams.get("course");
+
+  const initialCourse =
+    initialCourses.find(
+      (course) => course.courseId === requestedCourse
+    ) || initialCourses[0];
+
+  // Load saved progress from localStorage
+  const [courses, setCourses] = useState(() => {
+    const savedProgress = getSavedProgress();
+
+    if (!savedProgress || typeof savedProgress !== "object") {
+      return initialCourses;
+    }
+
+    return initialCourses.map((course) => ({
+      ...course,
+      lectures: course.lectures.map((lecture) => ({
+        ...lecture,
+        completed:
+          savedProgress[lecture.id] ?? lecture.completed,
+      })),
+    }));
+  });
+
+  const [selectedCourseId, setSelectedCourseId] = useState(
+    initialCourse.id
+  );
+
+  const [activeLectureId, setActiveLectureId] = useState(
+    initialCourse.lectures[0].id
+  );
+
+  const selectedCourse = courses.find(
+    (course) => course.id === selectedCourseId
+  );
 
   const activeLecture =
-    selectedCourse.lectures.find((lec) => lec.id === activeLectureId) ||
-    selectedCourse.lectures[0];
+    selectedCourse.lectures.find(
+      (lecture) => lecture.id === activeLectureId
+    ) || selectedCourse.lectures[0];
 
-  const allLectures = courses.flatMap((c) => c.lectures);
-  const completedCount = allLectures.filter((l) => l.completed).length;
+  const embedUrl = getYouTubeEmbedUrl(activeLecture.youtubeUrl);
+
+  // Calculate overall progress
+  const allLectures = courses.flatMap(
+    (course) => course.lectures
+  );
+
+  const completedCount = allLectures.filter(
+    (lecture) => lecture.completed
+  ).length;
+
   const pendingCount = allLectures.length - completedCount;
 
+  // Save progress whenever course progress changes
+  useEffect(() => {
+    try {
+      const progress = {};
+
+      courses.forEach((course) => {
+        course.lectures.forEach((lecture) => {
+          progress[lecture.id] = lecture.completed;
+        });
+      });
+
+      localStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify(progress)
+      );
+    } catch (error) {
+      console.error("Unable to save lecture progress:", error);
+    }
+  }, [courses]);
+
+  // Select course
   const handleSelectCourse = (course) => {
     setSelectedCourseId(course.id);
-    if (course.enrolled && course.lectures.length > 0) {
-      setActiveLectureId(course.lectures[0].id);
-    }
+    setActiveLectureId(course.lectures[0].id);
   };
 
-  const handlePlayLecture = (lectureId) => {
-    if (!selectedCourse.enrolled) return;
-    setActiveLectureId(lectureId);
-  };
-
+  // Mark lecture completed or pending
   const handleToggleStatus = (lectureId) => {
-    if (!selectedCourse.enrolled) return;
-    setCourses((prev) =>
-      prev.map((course) => {
-        if (course.id !== selectedCourse.id) return course;
-        return {
-          ...course,
-          lectures: course.lectures.map((lec) =>
-            lec.id === lectureId ? { ...lec, completed: !lec.completed } : lec
-          ),
-        };
-      })
-    );
-  };
-
-  const handleDemoEnroll = () => {
-    setCourses((prev) =>
-      prev.map((course) =>
-        course.id === selectedCourse.id ? { ...course, enrolled: true } : course
+    setCourses((previousCourses) =>
+      previousCourses.map((course) =>
+        course.id === selectedCourseId
+          ? {
+              ...course,
+              lectures: course.lectures.map((lecture) =>
+                lecture.id === lectureId
+                  ? {
+                      ...lecture,
+                      completed: !lecture.completed,
+                    }
+                  : lecture
+              ),
+            }
+          : course
       )
     );
-    if (selectedCourse.lectures.length > 0) {
-      setActiveLectureId(selectedCourse.lectures[0].id);
-    }
   };
 
   return (
     <div className="video-lectures">
       <div className="vl-header">
         <div>
-          <h1>Video Lectures</h1>
-          <p>Watch course-wise lessons, track completion, and continue your modules.</p>
+          <h1>Video Lectures 🎥</h1>
+          <p>
+            Access your course-wise video lectures and track your learning.
+          </p>
         </div>
 
         <div className="vl-stats">
@@ -166,6 +264,7 @@ function VideoLectures() {
             <strong>{completedCount}</strong>
             <span>Completed</span>
           </div>
+
           <div className="vl-stat-pill pending">
             <strong>{pendingCount}</strong>
             <span>Pending</span>
@@ -173,132 +272,142 @@ function VideoLectures() {
         </div>
       </div>
 
-      {/* Course Selector Tabs */}
-      <div className="vl-course-tabs" role="tablist" aria-label="Courses">
-        {courses.map((course) => {
-          const isActive = course.id === selectedCourse.id;
-          return (
-            <button
-              key={course.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`vl-course-tab ${isActive ? "active" : ""} ${
-                !course.enrolled ? "locked" : ""
-              }`}
-              onClick={() => handleSelectCourse(course)}
-            >
-              <span>{course.title}</span>
-              <small>{course.enrolled ? "Enrolled" : "Locked"}</small>
-            </button>
-          );
-        })}
+      <div className="vl-course-tabs">
+        {courses.map((course) => (
+          <button
+            key={course.id}
+            type="button"
+            className={`vl-course-tab ${
+              selectedCourseId === course.id ? "active" : ""
+            }`}
+            onClick={() => handleSelectCourse(course)}
+          >
+            {course.title}
+            <small>{course.lectures.length}</small>
+          </button>
+        ))}
       </div>
 
-      {!selectedCourse.enrolled ? (
-        <div className="vl-lock-card">
-          <h3>Enrollment Required (Demo Gate)</h3>
-          <p>
-            You are not enrolled in <strong>{selectedCourse.title}</strong>. Demo access
-            checks enrollment on the client only—secure access requires backend
-            authentication.
-          </p>
-          <button
-            type="button"
-            className="vl-btn-primary"
-            onClick={handleDemoEnroll}
-          >
-            Unlock Demo Access
-          </button>
-        </div>
-      ) : (
-        <div className="vl-workspace">
-          {/* YouTube Player Panel */}
-          <div className="vl-player-card">
-            <div className="vl-player-frame">
+      <div className="vl-workspace">
+        <div className="vl-player-card">
+          <div className="vl-player-frame">
+            {embedUrl ? (
               <iframe
-                src={`https://www.youtube.com/embed/${activeLecture.youtubeId}`}
+                key={activeLecture.id}
+                src={embedUrl}
                 title={activeLecture.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
               />
-            </div>
-
-            <div className="vl-player-meta">
-              <div>
-                <span className="vl-badge">{selectedCourse.category}</span>
-                <h2>{activeLecture.title}</h2>
-                <p>Duration: {activeLecture.duration}</p>
+            ) : (
+              <div className="vl-player-placeholder">
+                <span>🎬</span>
+                <h2>Lecture Video Not Available</h2>
+                <p>
+                  This lecture does not have a valid embedded video yet.
+                  Please check back later.
+                </p>
               </div>
-
-              <button
-                type="button"
-                className={`vl-status-toggle ${
-                  activeLecture.completed ? "done" : "pending"
-                }`}
-                onClick={() => handleToggleStatus(activeLecture.id)}
-              >
-                {activeLecture.completed ? "Completed" : "Mark Completed"}
-              </button>
-            </div>
+            )}
           </div>
 
-          {/* Course Lecture List */}
-          <div className="vl-playlist-card">
-            <div className="vl-playlist-head">
-              <h3>{selectedCourse.title}</h3>
-              <span>{selectedCourse.lectures.length} Lectures</span>
+          <div className="vl-player-meta">
+            <div>
+              <span className="vl-badge">
+                {selectedCourse.category}
+              </span>
+
+              <h2>{activeLecture.title}</h2>
+              <p>{activeLecture.duration}</p>
             </div>
 
-            <div className="vl-lecture-list">
-              {selectedCourse.lectures.map((lecture, index) => {
-                const isPlaying = lecture.id === activeLecture.id;
-                return (
-                  <div
-                    key={lecture.id}
-                    className={`vl-lecture-item ${isPlaying ? "playing" : ""}`}
-                  >
-                    <div className="vl-lecture-info">
-                      <span className="vl-index">{index + 1}</span>
-                      <div>
-                        <h4>{lecture.title}</h4>
-                        <div className="vl-submeta">
-                          <span>{lecture.duration}</span>
-                          <span
-                            className={`vl-chip ${
-                              lecture.completed ? "completed" : "pending"
-                            }`}
-                          >
-                            {lecture.completed ? "Completed" : "Pending"}
-                          </span>
-                        </div>
+            <button
+              type="button"
+              className={`vl-status-toggle ${
+                activeLecture.completed ? "done" : "pending"
+              }`}
+              onClick={() => handleToggleStatus(activeLecture.id)}
+            >
+              {activeLecture.completed
+                ? "✓ Completed"
+                : "Mark Completed"}
+            </button>
+          </div>
+        </div>
+
+        <div className="vl-playlist-card">
+          <div className="vl-playlist-head">
+            <h3>{selectedCourse.title}</h3>
+            <span>
+              {selectedCourse.lectures.length} Lectures
+            </span>
+          </div>
+
+          <div className="vl-lecture-list">
+            {selectedCourse.lectures.map((lecture, index) => {
+              const isPlaying = lecture.id === activeLectureId;
+
+              return (
+                <div
+                  key={lecture.id}
+                  className={`vl-lecture-item ${
+                    isPlaying ? "playing" : ""
+                  }`}
+                >
+                  <div className="vl-lecture-info">
+                    <span className="vl-index">
+                      {index + 1}
+                    </span>
+
+                    <div>
+                      <h4>{lecture.title}</h4>
+
+                      <div className="vl-submeta">
+                        <span>{lecture.duration}</span>
+
+                        <span
+                          className={`vl-chip ${
+                            lecture.completed
+                              ? "completed"
+                              : "pending"
+                          }`}
+                        >
+                          {lecture.completed
+                            ? "Completed"
+                            : "Pending"}
+                        </span>
                       </div>
                     </div>
-
-                    <div className="vl-lecture-actions">
-                      <button
-                        type="button"
-                        className="vl-play-btn"
-                        onClick={() => handlePlayLecture(lecture.id)}
-                      >
-                        {isPlaying ? "Playing" : "Play Video"}
-                      </button>
-                      <button
-                        type="button"
-                        className="vl-check-btn"
-                        onClick={() => handleToggleStatus(lecture.id)}
-                        title="Toggle completion status"
-                      >
-                        {lecture.completed ? "Undo" : "Done"}
-                      </button>
-                    </div>
                   </div>
-                );
-              })}
-            </div>
+
+                  <div className="vl-lecture-actions">
+                    <button
+                      type="button"
+                      className="vl-play-btn"
+                      onClick={() =>
+                        setActiveLectureId(lecture.id)
+                      }
+                    >
+                      {isPlaying ? "Selected" : "View"}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="vl-check-btn"
+                      onClick={() =>
+                        handleToggleStatus(lecture.id)
+                      }
+                    >
+                      {lecture.completed ? "Undo" : "Done"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

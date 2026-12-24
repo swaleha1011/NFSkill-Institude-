@@ -1,0 +1,167 @@
+.admin-module {
+  background: #ffffff;
+  border: 1px solid #d8dee9;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 12px 28px rgba(22, 36, 66, 0.06);
+}
+
+.admin-module-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.admin-module-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #f58a22;
+}
+
+.admin-module-head h2 {
+  margin: 4px 0 0;
+  color: #162442;
+  font-size: 1.45rem;
+}
+
+.admin-search-input {
+  min-width: 240px;
+  padding: 10px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.92rem;
+}
+
+.admin-search-input:focus {
+  outline: none;
+  border-color: #f58a22;
+}
+
+.admin-module-notice {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.courses-simple-form {
+  display: grid;
+  grid-template-columns: 160px 1fr 170px auto auto;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.courses-simple-form input,
+.courses-simple-form select {
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.92rem;
+}
+
+.courses-simple-form input:focus,
+.courses-simple-form select:focus {
+  outline: none;
+  border-color: #f58a22;
+}
+
+.admin-primary-btn {
+  background: #162442;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-primary-btn:hover {
+  background: #f58a22;
+}
+
+.admin-ghost-btn {
+  background: #eef1f6;
+  color: #162442;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.admin-table th {
+  background: #162442;
+  color: #ffffff;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-top: 1px solid #e2e8f0;
+  color: #1f2937;
+}
+
+.admin-empty-row {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px !important;
+}
+
+.admin-actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-mini-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #162442;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-mini-btn:hover {
+  border-color: #f58a22;
+  color: #f58a22;
+}
+
+.admin-mini-btn.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+@media (max-width: 820px) {
+  .courses-simple-form {
+    grid-template-columns: 1fr;
+  }
+}

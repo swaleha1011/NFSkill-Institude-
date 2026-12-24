@@ -204,5 +204,29 @@
 .admin-input-group input {
   width: 100%;
   background-color: #ffffff;
+  color: #111111;
+  caret-color: #162442;
   padding: 13px 42px;
   border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-input-group input:focus {
+  border-color: #f58a22;
+  box-shadow: 0 0 0 3px rgba(245, 138, 34, 0.16);
+}
+
+.admin-input-group input::placeholder {
+  color: #6b7280;
+}
+
+.admin-input-group input:-webkit-autofill,
+.admin-input-group input:-webkit-autofill:hover,
+.admin-input-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111111;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  transition: background-color 9999s ease-in-out 0s;
+}

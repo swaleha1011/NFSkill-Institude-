@@ -1,70 +1,110 @@
+
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+
 import {
-  FaEnvelope,
   FaLock,
   FaUser,
-  FaPhone,
   FaEye,
   FaEyeSlash,
   FaArrowLeft,
   FaCheckCircle,
 } from "react-icons/fa";
+
 import "./Login.css";
+
+const AUTH_API = "http://localhost:5000/api/student-auth";
 
 const Login = () => {
   const location = useLocation();
   const navigate = useNavigate();
+
   const selectedCourse = location.state?.selectedCourse || null;
 
-  const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
+    username: "",
     password: "",
   });
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
+    setSuccess("");
 
-    if (!formData.email || !formData.password) {
-      setError("Please fill in your email and password.");
+    if (!formData.username.trim() || !formData.password) {
+      setError("Please enter your username and password.");
       return;
     }
 
-    if (!isLogin && (!formData.name || !formData.phone)) {
-      setError("Please complete all required fields to create an account.");
-      return;
-    }
+    try {
+      setLoading(true);
 
-    if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return;
-    }
+      const res = await fetch(`${AUTH_API}/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: formData.username.trim().toLowerCase(),
+          password: formData.password,
+        }),
+      });
 
-    // Replace this with your actual backend API call later
-    setSuccess(
-      isLogin
-        ? `Welcome back! Logged in as ${formData.email}.`
-        : `Account created for ${formData.name}! Ready to enroll.`
-    );
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(
+          data.message || "Invalid username or password."
+        );
+      }
+
+      // Save student authentication details
+      localStorage.setItem("nfskills_student_token", data.token);
+
+      localStorage.setItem(
+        "nfskills_student_user",
+        JSON.stringify(data.student)
+      );
+
+      setSuccess(`Welcome back, ${data.student.name}!`);
+
+      // Open Student Dashboard
+      navigate("/student/dashboard", {
+        replace: true,
+        state: {
+          selectedCourse,
+        },
+      });
+    } catch (err) {
+      setError(err.message || "Unable to login. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="login-page">
       <div className="login-container">
+
         {/* Left Branding Panel */}
         <div className="login-left">
+
           <button
             className="back-btn"
             onClick={() => navigate(-1)}
@@ -74,15 +114,21 @@ const Login = () => {
           </button>
 
           <div className="login-brand-content">
-            <span className="brand-tag">NFskills Institute</span>
+
+            <span className="brand-tag">
+              NFskills Institute
+            </span>
+
             <h1>
               {selectedCourse
-                ? `Enroll in ${selectedCourse.title}`
+                ? `Welcome to ${selectedCourse.title}`
                 : "Advance Your IT Career"}
             </h1>
+
             <p>
-              Access hands-on cloud labs, live mentor sessions, and
-              certification-ready training programs.
+              Access your courses, recorded lectures,
+              assignments and learning resources through
+              your personal student portal.
             </p>
 
             {selectedCourse ? (
@@ -91,9 +137,14 @@ const Login = () => {
                   src={selectedCourse.image}
                   alt={selectedCourse.title}
                 />
+
                 <div className="selected-course-info">
-                  <span className="selected-label">Selected Course</span>
+                  <span className="selected-label">
+                    Selected Course
+                  </span>
+
                   <h3>{selectedCourse.title}</h3>
+
                   <span className="selected-price">
                     {selectedCourse.price}
                   </span>
@@ -102,102 +153,77 @@ const Login = () => {
             ) : (
               <ul className="login-perks">
                 <li>
-                  <FaCheckCircle className="perk-icon" /> 100% Practical Hands-On Labs
+                  <FaCheckCircle className="perk-icon" />
+                  Access Recorded Lectures
                 </li>
+
                 <li>
-                  <FaCheckCircle className="perk-icon" /> Industry-Certified Trainers
+                  <FaCheckCircle className="perk-icon" />
+                  Track Your Learning Progress
                 </li>
+
                 <li>
-                  <FaCheckCircle className="perk-icon" /> Career & Placement Guidance
+                  <FaCheckCircle className="perk-icon" />
+                  Access Assignments & Resources
                 </li>
               </ul>
             )}
+
           </div>
         </div>
 
-        {/* Right Form Panel */}
+        {/* Right Login Panel */}
         <div className="login-right">
-          <div className="form-toggle">
-            <button
-              type="button"
-              className={isLogin ? "toggle-btn active" : "toggle-btn"}
-              onClick={() => {
-                setIsLogin(true);
-                setError("");
-                setSuccess("");
-              }}
-            >
-              Login
-            </button>
-            <button
-              type="button"
-              className={!isLogin ? "toggle-btn active" : "toggle-btn"}
-              onClick={() => {
-                setIsLogin(false);
-                setError("");
-                setSuccess("");
-              }}
-            >
-              Sign Up
-            </button>
-          </div>
 
-          <h2>{isLogin ? "Welcome Back" : "Create Account"}</h2>
+          <h2>Student Login</h2>
+
           <p className="form-subtitle">
-            {isLogin
-              ? "Sign in to continue to your dashboard and courses."
-              : "Register now to start learning with NFskills Institute."}
+            Enter the login credentials provided by NFskills Institute.
           </p>
 
-          {error && <div className="alert-box error">{error}</div>}
-          {success && <div className="alert-box success">{success}</div>}
+          {error && (
+            <div className="alert-box error">
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="alert-box success">
+              {success}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="login-form">
-            {!isLogin && (
-              <>
-                <div className="input-group">
-                  <FaUser className="input-icon" />
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Full Name"
-                    value={formData.name}
-                    onChange={handleChange}
-                  />
-                </div>
-                <div className="input-group">
-                  <FaPhone className="input-icon" />
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Phone Number"
-                    value={formData.phone}
-                    onChange={handleChange}
-                  />
-                </div>
-              </>
-            )}
 
+            {/* Username */}
             <div className="input-group">
-              <FaEnvelope className="input-icon" />
+              <FaUser className="input-icon" />
+
               <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={formData.email}
+                type="text"
+                name="username"
+                placeholder="Student Username"
+                value={formData.username}
                 onChange={handleChange}
+                autoComplete="username"
+                required
               />
             </div>
 
+            {/* Password */}
             <div className="input-group">
               <FaLock className="input-icon" />
+
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
-                placeholder="Password"
+                placeholder="Temporary Password"
                 value={formData.password}
                 onChange={handleChange}
+                autoComplete="current-password"
+                required
               />
+
               <button
                 type="button"
                 className="eye-btn"
@@ -208,25 +234,20 @@ const Login = () => {
               </button>
             </div>
 
-            {isLogin && (
-              <div className="form-options">
-                <label className="remember-me">
-                  <input type="checkbox" /> Remember me
-                </label>
-                <a href="#forgot" className="forgot-link">
-                  Forgot password?
-                </a>
-              </div>
-            )}
-
-            <button type="submit" className="submit-btn">
-              {isLogin
-                ? selectedCourse
-                  ? "Login & Continue to Enroll"
-                  : "Login"
-                : "Create Account"}
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Verifying..." : "Login to Student Portal"}
             </button>
+
           </form>
+
+          <p className="form-subtitle" style={{ marginTop: "20px" }}>
+            Don't have login credentials? Please contact NFskills Institute.
+          </p>
+
         </div>
       </div>
     </div>

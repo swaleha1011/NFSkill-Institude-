@@ -30,7 +30,7 @@ const AdminLogin = () => {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
@@ -47,12 +47,37 @@ const AdminLogin = () => {
 
     setIsSubmitting(true);
 
-    // Replace this mock check with your backend /auth/admin-login API
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: formData.email.trim(),
+          password: formData.password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || "Invalid admin credentials.");
+        return;
+      }
+
+      localStorage.setItem("nfskills_admin_token", data.token);
+      localStorage.setItem("nfskills_admin", JSON.stringify(data.admin));
+
       setSuccess("Admin credentials verified. Redirecting to dashboard...");
-      // Example: navigate("/admin/dashboard");
-    }, 500);
+      setTimeout(() => {
+        navigate("/admin/dashboard");
+      }, 600);
+    } catch (err) {
+      setError("Unable to reach backend server. Make sure it is running on port 5000.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
