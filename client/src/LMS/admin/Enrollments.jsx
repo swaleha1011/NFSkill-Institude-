@@ -2,8 +2,7 @@
 import React, { useState, useEffect } from "react";
 import "./ManageStudents.css";
 
-const API_URL = "http://localhost:5000/api/student-auth";
-
+const API_URL = `${import.meta.env.VITE_API_URL}/api/student-auth`;
 const ManageStudents = () => {
   const [students, setStudents] = useState([]);
   const [search, setSearch] = useState("");

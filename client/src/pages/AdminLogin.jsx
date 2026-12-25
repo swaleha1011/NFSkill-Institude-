@@ -48,13 +48,14 @@ const AdminLogin = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           email: formData.email.trim(),
+          adminCode: formData.adminCode.trim(),
           password: formData.password,
         }),
       });
@@ -74,7 +75,8 @@ const AdminLogin = () => {
         navigate("/admin/dashboard");
       }, 600);
     } catch (err) {
-      setError("Unable to reach backend server. Make sure it is running on port 5000.");
+      // ye line replace karo
+      setError("Unable to reach the server. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
